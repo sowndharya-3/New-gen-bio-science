@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
 <title>NewGen Admin</title>
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico?v=20261124-logo2" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261124-logo2" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261124-logo2" />
 <style>
   :root { --brand:#FA731E; --brand-d:#e06518; --navy:#0f2a4a; --ink:#1f2937; --mute:#6b7280; --line:#e5e7eb; --bg:#f3f4f6; --card:#fff; --ok:#15803d; --bad:#dc2626; }
   * { box-sizing:border-box; }
@@ -105,7 +105,7 @@
 <section id="loginView" class="login" hidden>
   <h1>NewGen <span style="color:var(--brand)">Admin</span></h1>
   <form id="loginForm" autocomplete="on">
-    <div class="row"><label for="lUser">Username</label><input id="lUser" name="username" autocomplete="username" required /></div>
+    <div class="row"><label for="lUser">Username</label><input id="lUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></div>
     <div class="row"><label for="lPass">Password</label><input id="lPass" name="password" type="password" autocomplete="current-password" required /></div>
     <button class="btn" id="lBtn" type="submit" style="width:100%">Sign in</button>
     <p class="err" id="lErr" role="alert"></p>
