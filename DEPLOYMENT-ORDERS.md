@@ -1,6 +1,133 @@
 # NewGen Shop – Orders, Payments, Products & Admin Panel: Deployment Guide
 
+## Banner & content corrections (2026-12-14, second package)
+
+Front-end only, like the package below, and it **includes** that package: the `index.html` here contains both sets of changes. If the first 2026-12-14 package is not live yet, deploy only this one.
+
+| Correction | What changed (all in `index.html` unless noted) |
+| --- | --- |
+| Home banner, slide 3 | Client's updated banner 3 (Google Drive *Banner 3 (1).jpg* and *Banner Mobile.jpg*). **New** `assets/banner-3-2026-12.webp` (desktop, 1500×700, 130 KB) and `assets/banner-3-2026-12-mobile.webp` (≤640px screens, 1500×1500, 191 KB). Same sizes and ratio as before, so the slider crops it the same way. Slides 1 and 2 are unchanged, as the client confirmed. The old `banner-3.webp` / `banner-3-mobile.webp` **stay**: the About Us header still uses them. |
+| Our Competitive Edge bullets | The four orange bullets sat 3–9px below the first line of their text (the `•` character was drawn at 1.5× the text size). They are now drawn as dots centred on the first line at every screen width. Wording unchanged. This also removes the 6px sideways scroll the Home page had at 1024px. |
+| Our Specialization (About Us) | Card heading *Tablets & Bolus Manufacturing* → **Bolus Manufacturing**, and its image alt text. Image: client's *White Bolus Tablets Product Shot.png* (1536×1024) → **new** `assets/bolus-manufacturing-2026-12.webp` (800×600, 7 KB). It was trimmed to the cards' 4:3 shape by removing white background only, so all three boluses are fully visible. The old `Tablets.webp` is no longer referenced but is left on the server. |
+
+**Deploy (exact files):**
+
+1. Back up the live `index.html` (for rollback).
+2. Upload to the document root, replacing the existing file: `index.html`.
+3. Upload to `assets/` (new files): `banner-3-2026-12.webp`, `banner-3-2026-12-mobile.webp`, `bolus-manufacturing-2026-12.webp`, `our-journey-2026.webp`, `our-journey-2026-mobile.webp`.
+4. If they are still on the server, delete from `assets/`: `our-journey-new.webp`, `our-journey-new-mobile.webp`, `our-journey-new-original.webp`, `our-journey-new-mobile-original.webp`. Do **not** delete `banner-3.webp` or `banner-3-mobile.webp`.
+5. Do **not** touch `index.php`, `.htaccess`, `api/`, `admin/`, `uploads/`, the server config or the database. If the host or a CDN caches pages, purge it.
+6. Check on the live site at desktop and phone width: let the Home slider reach slide 3 (or tap its dot) and confirm the new banner; slides 1 and 2 look as before. Check the four *Our Competitive Edge* bullets line up with the first line of their text, and that About Us → Our Specialization shows *Bolus Manufacturing* with the white-bolus photo. Then do the checks for the first package below.
+
+**Rollback:** restore the backed-up `index.html`. The new images can stay; nothing else references them.
+
+**Tested locally only** (Docker: PHP 8.4, MariaDB, Apache; Chrome at 360/390/768/1024/1440/1920px on Home, About, Contact, Shop, a Shop product page, a product-catalogue page, Cart, Checkout and My Orders): 234/234 checks for this package passed. They covered the slider (each slide shows its own desktop or mobile file, the arrows, dots and autoplay work), the bullet position (within 1px of the first-line centre at every width), the Specialization cards, the About header, no sideways scroll, no broken images and no console errors. The first package's 446 checks were re-run: 446/446 passed, including the 1024px scroll check that failed before. A Cash on Delivery order and the admin login page were checked too. Nothing has been verified on the live server.
+
+## Website corrections (2026-12-14)
+
+Front-end only: no PHP, API, database, configuration or `.htaccess` change. The live site already runs the 2026-11-24 package, so this is a small replacement.
+
+| Correction | What changed (all in `index.html` unless noted) |
+| --- | --- |
+| WhatsApp chat | The floating **Live Chat** button and its browser alert are removed. They are replaced by a round WhatsApp-green (`#25D366`) button, bottom-right on every public page, linking to `https://wa.me/919944792794` (the client-approved Get Quote number) in a new tab. Phones open the WhatsApp app; computers open WhatsApp Web/Desktop. No pre-filled text, chatbot or API. On phones the copyright line at the very bottom has side padding so the button never covers it. |
+| About Us spacing | The gap between *From Vision to Vitality* and *Our Values* is now 80px on desktop/tablet and 48px on phones (was 200px / 160px / 90–110px). Only the two paddings that meet there changed; headings, text and images are untouched. |
+| Our Journey image | Client's new timeline (2010, 2015, 2020, 2025, 2026) from Google Drive `our-journey-new.jpg`, 3840×1838. **New** `assets/our-journey-2026.webp` (desktop, 3840×1838, 312 KB) and `assets/our-journey-2026-mobile.webp` (≤640px screens, the same image scaled to 1672×800, 147 KB, not cropped). The alt text lists the new years. The new file names mean browsers cannot show the old cached image (images are cached for a month). |
+| Footer social icons | Facebook `https://www.facebook.com/profile.php?id=61579722761195`, Instagram `https://www.instagram.com/newgen_bioscience10`, LinkedIn `https://www.linkedin.com/company/newgen-bioscience-pvt-ltd/`. All three open in a new tab with `rel="noopener noreferrer"`; icon design unchanged. |
+| Sales number | Footer `Sales: +91 93848 14974` → `tel:+919384814974` (was 6382094004, which appeared nowhere else). Contact page: a new **Sales** line with the same number and link, below the existing *Phone +91 9994444012*, which is unchanged. Office number, e-mails, address and the Get Quote WhatsApp number are unchanged. |
+
+**Deploy (exact files):**
+
+1. Back up the live `index.html` and `assets/our-journey-new*.webp` (for rollback).
+2. Upload to the document root, replacing the existing file: `index.html`.
+3. Upload to `assets/`: `our-journey-2026.webp`, `our-journey-2026-mobile.webp` (new files).
+4. Delete from the server's `assets/` (no longer referenced): `our-journey-new.webp`, `our-journey-new-mobile.webp`, `our-journey-new-original.webp`, `our-journey-new-mobile-original.webp`.
+5. Do **not** touch `index.php`, `.htaccess`, `api/`, `admin/`, `uploads/`, the server config or the database. If the host or a CDN caches pages, purge it.
+6. Check on the live site at desktop and phone width: the green WhatsApp button (bottom-right) opens WhatsApp to +91 99447 92794, and no "Live Chat" alert appears. Check the About gap, the new 2010–2026 timeline, the footer icons (the three profiles) and `Sales: +91 93848 14974` in the footer and on Contact. Tapping it on a phone starts a call. Then place a Cash on Delivery test order and cancel it in the admin panel.
+
+**Rollback:** restore the backed-up `index.html` and the four `our-journey-new*.webp` files. The two new images can stay; nothing references them.
+
+**Tested locally only** (Docker: PHP 8.4, MariaDB, Apache; Chrome at 360/390/768/1024/1440/1920px on Home, About, Contact, Shop, a Shop product page, a product-catalogue page, Cart, Checkout and My Orders): 445/446 checks passed. One check failed: the Home page scrolls 6px sideways at 1024px. This is caused by the existing *Competitive Edge* image block, is already on the live site, and was left unchanged (outside this request). WhatsApp, social and Get Quote links were checked by clicking; COD checkout, My Orders and the admin login page work; no console errors. Nothing has been verified on the live server yet.
+
+## Logo update (2026-11-24)
+
+Updated the About page image with the supplied About-Us-Banner.webp and regenerated favicon.ico, assets/favicon-16.png, assets/favicon-32.png and assets/apple-touch-icon.png from the supplied JPG logo. Upload these assets plus index.html and admin/index.html together. Versioned image links refresh browser caches.
+
 This package is deployed by the hosting/deployment team; the developer has no access to the production server. The Hostinger deployment has **not yet passed the production smoke test** below – do not treat the system as production-ready until it has. Items marked **[DEPLOY TEAM]** need confirmation from the people who run the server.
+
+## 2026-11-24 update: admin login fix and Razorpay go-live
+
+**Files changed:** `admin/index.html` (the username box no longer auto-capitalises or auto-corrects on phones), `tools/create-admin.php` (hidden password entry typed twice, `--hash-only` mode, can reset any existing username, clears the login lockout), **new** `tools/razorpay-check.php` (checks the Razorpay keys without creating an order or payment). The payment and login code under `api/` is unchanged. **No database migration.**
+
+**Tested locally only** (Docker: PHP 8.4, MariaDB 10.11, Apache, a stand-in Razorpay API, real HMAC signatures): 45/45 API checks (admin login cases, password reset, sessions, orders/products/categories, status change, image upload, COD payment recording, logout, valid/forged/repeated payment callbacks, webhook signature and replay, failure → retry, amount mismatch, no secrets in responses), 10/10 browser checkout checks (success, cancel and failure each followed by Pay Now, COD, no console errors, 1440px and 390px), and 8/8 admin panel browser checks. **Nothing has been tested on the production server or against the real Razorpay service. Live Mode is not active.**
+
+### Admin login: "Incorrect username or password."
+
+Checked on the live site on 2026-11-24 without signing in: `/admin/` and `/api/admin-auth.php` respond, and the database connection works (`/api/products.php` returns the 9 products). The sign-in code is correct. It returns this message (HTTP 401) **only** when no **active** row in `admin_users` has that username **and** a bcrypt hash matching the typed password. The cause is therefore in the account data. Most likely the November login change (`admin-login-2026-11.sql`) was never imported. It renamed `ng-admin-afbmp` to `New gen@2026` and set a new password. If it was not imported, the new details are typed against the old account (or the old details against the new one). A lockout gives a **different** message (`Too many requests…`, HTTP 429). The 2026-11 SQL was tested on MySQL before it was handed over, and the hash was valid then.
+
+**1. Diagnose (read-only; phpMyAdmin → site database → SQL):**
+
+```sql
+SELECT id, username, is_active, LENGTH(password_hash) AS hash_len, LEFT(password_hash, 4) AS hash_prefix,
+       FROM_UNIXTIME(last_login_at) AS last_login
+  FROM admin_users;
+SELECT COUNT(*) AS recent_login_attempts FROM rate_hits WHERE action = 'login' AND created_at > UNIX_TIMESTAMP() - 900;
+```
+
+| Result | Meaning |
+| --- | --- |
+| No rows | No admin account → create one (step 2). |
+| Username is `ng-admin-afbmp`, not `New gen@2026` | The November SQL was not imported → reset (step 2) **or** import it, then use the November credentials. |
+| `is_active` = 0 for the user | Account disabled → step 2 re-activates it. |
+| `hash_len` ≠ 60 or `hash_prefix` ≠ `$2y$` | Hash damaged on import (e.g. `$` eaten by a shell) → step 2. |
+| Row looks correct | The password being typed is not the one hashed → step 2. |
+| `recent_login_attempts` ≥ 10 | Lockout; `DELETE FROM rate_hits WHERE action = 'login';` |
+
+Also confirm the site is using the database you are looking at: the database named in `db_name` in the server config (`newgen-config.php` above the web root, or `api/config.php`).
+
+**2. Reset the password (the administrator picks it privately. Never put it in chat, WhatsApp, e-mail, code or the ZIP):**
+
+- **With SSH (Hostinger hPanel → Advanced → SSH Access):** upload `tools/` for the moment. Then, from the site folder, run `php tools/create-admin.php '<username>'`. Type the password twice (12+ characters). Characters are hidden where the terminal allows. This works for an existing name, even one with spaces such as `New gen@2026`. It creates the account if it does not exist, re-activates it and clears the lockout. Only a bcrypt hash is stored. **Recommended:** a username without spaces or symbols, e.g. `newgen-admin`, because spaces and `@` are easy to mistype on phones.
+- **Without SSH:** the administrator runs `php tools/create-admin.php --hash-only > hash.txt` on their own computer (PHP 8 required). It prints only the hash. Then, in phpMyAdmin:
+
+  ```sql
+  UPDATE admin_users SET password_hash = '<contents of hash.txt>', is_active = 1 WHERE username = '<username>';
+  -- or, if SELECT returned no rows:
+  INSERT INTO admin_users (username, password_hash, is_active, created_at) VALUES ('<username>', '<hash>', 1, UNIX_TIMESTAMP());
+  DELETE FROM rate_hits WHERE action = 'login';
+  ```
+
+  Delete `hash.txt` afterwards. Paste the hash **only** into phpMyAdmin's SQL box. A shell command in double quotes destroys the `$` characters.
+- Other admin data (orders, products, categories, payments, audit log) is not touched. Remove `tools/` from the server when you are done (it is also blocked from the web by `tools/.htaccess`).
+
+**3. Verify:** follow the smoke test below: sign in, use a wrong password (it is rejected), open Orders, Products and Categories, change an order status, upload a product image, sign out.
+
+### Razorpay: going live
+
+The integration is already part of the site and is reused as it is: `create-order.php` → `payment-lib.php` → Razorpay Checkout → `verify-payment.php` / `razorpay-webhook.php`, plus `razorpay-order.php` for Pay Now. On the live site the checkout currently offers **Cash on Delivery only** (`"razorpay": false`), because no Razorpay keys are in the server config yet.
+
+**Server config fields** (in `newgen-config.php`; type them in directly on the server. They never go in the ZIP, the code, chat or e-mail):
+
+| Field | Value |
+| --- | --- |
+| `razorpay_key_id` | `rzp_test_…` for testing, then `rzp_live_…` (public: it is sent to the customer's browser) |
+| `razorpay_key_secret` | The Key Secret that belongs to **that** Key ID (server only) |
+| `razorpay_webhook_secret` | A **separate** random secret you type into the Razorpay webhook settings (not the Key Secret) |
+
+**Steps:**
+
+1. **Test mode first.** Put the Test Mode key pair and a test webhook secret in the config. Run `php tools/razorpay-check.php`. It confirms the Key ID and Key Secret are a valid pair from the same account and mode (it makes a read-only API call), that a separate webhook secret is set, and that curl is available. It never prints a secret.
+2. **Test webhook:** Razorpay Dashboard (Test Mode) → Settings → Webhooks → URL `https://newgenbioscience.com/api/razorpay-webhook.php`, the webhook secret, and the events `payment.captured`, `order.paid` and `payment.failed`.
+3. **Razorpay capture setting:** Account & Settings → Payment capture → **Automatic** (in both modes). The site marks an order Paid when Razorpay's signed checkout response arrives. With manual capture, an authorised payment that nobody captures is refunded automatically by Razorpay.
+4. **Test-mode checks** with Razorpay test cards/UPI: a successful payment → *Paid*; a failed card → *Failed*, then Pay Now → *Paid*; closing the payment window → *Pending* with Pay Now; Razorpay Dashboard → Webhooks shows 200 responses; Admin → order detail shows the `pay_…` reference; My Orders shows the status; Cash on Delivery stays *Pending*. Then cancel the test orders in the admin panel, because their Razorpay order IDs exist only in Test Mode.
+5. **Before Live Mode:** the Razorpay account is activated for live payments (KYC done); `https://newgenbioscience.com` is the registered website; HTTPS works; **written approval from the owner**.
+6. **Switch to live:** replace the three values with the Live Key ID, Live Key Secret and a **new** live webhook secret. Add the same webhook in **Live Mode** (webhooks are set up separately for each mode). Run `php tools/razorpay-check.php` again; it must say `Mode: LIVE`.
+7. **One controlled live payment** (small amount, approved by the owner). Check that it shows as captured in Razorpay, `payment_status = 'paid'` in the database, and *Paid* with the `pay_…` reference in the admin panel. Refund it in Razorpay if wanted, then use **Record refund** in the admin panel after cancelling the order.
+
+To turn online payment off at any time, set `razorpay_key_id` back to `CHANGE_ME`. The checkout then offers Cash on Delivery only, and existing orders are not affected.
+
+### Rollback
+
+Code: re-upload the previous `admin/index.html` and delete `tools/` (the `api/` code did not change). Razorpay: set `razorpay_key_id` to `CHANGE_ME`. There is no database change to undo. Account changes: restore the `admin_users` table from the backup taken before the change.
 
 ## What this release adds (2026-11 update)
 
@@ -48,7 +175,7 @@ This package is deployed by the hosting/deployment team; the developer has no ac
 | Shared code | `api/bootstrap.php` (DB, sessions, CSRF, rate limiting, audit log), `api/payment-lib.php` (Razorpay helpers), `api/mail-lib.php` (notification e-mail); `*-lib.php` are blocked from the web by `.htaccess` |
 | Database | `api/schema.mysql.sql` (fresh install), `api/migration-2026-10.sql` + `api/migration-2026-11.sql` (**existing** databases), `api/seed-products.sql` + `api/seed-product-content.sql` (fresh install data) |
 | Uploads | `uploads/products/` (+ its `.htaccess`) – product images uploaded by staff |
-| CLI helper | `tools/create-admin.php` (create/reset a staff login) |
+| CLI helpers | `tools/create-admin.php` (create/reset a staff login, or `--hash-only`), `tools/razorpay-check.php` (check Razorpay keys, read-only) |
 
 **Single source of truth:** products, prices, categories and product content live in the database. The Shop pages read them through `api/products.php`, and `create-order.php` prices every order from the same tables; prices sent by the browser are ignored. The old `api/catalog.php` and the token-based `api/admin-status.php` were removed; all order-status and payment changes go through the signed-in admin panel (or Razorpay's signed webhook) only.
 
@@ -86,7 +213,7 @@ The production database already has the earlier tables, so use the **migration**
    - **2c.** Add `notify_email` and `mail_from` to the server config (see *Requirements* above).
 3. Upload `index.html`, **`index.php` (new)**, `.htaccess` (redirects), `favicon.ico`, `admin/`, the whole `api/` folder and the whole `assets/` folder (new: `Innocell.webp`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`; delete `assets/Inocel.webp` from the server). **Do not overwrite** your server config (`newgen-config.php` or `api/config.php`) or anything in `uploads/products/`.
 4. Check the live site and admin panel with the smoke test below. Cash on Delivery works immediately; online payment stays disabled until the Razorpay keys are added (next section).
-5. Delete the `tools/` folder from the server if it is still there, and any `.sql` files containing password hashes.
+5. Delete the `tools/` folder from the server once you no longer need it (upload it again to reset a login or check the Razorpay keys), and any `.sql` files containing password hashes.
 
 Import the **migration first, then upload the code**: the new code expects the new tables and columns.
 
@@ -103,7 +230,7 @@ Razorpay keys live **only** in the server config file – never in `index.html`,
    ```
 
 2. In Razorpay → Settings → Webhooks add `https://<site>/api/razorpay-webhook.php`, the same secret, and the events `payment.captured`, `order.paid` and `payment.failed`. The webhook also records payments for customers who paid but closed the browser before returning to the site.
-3. Place a test order with Razorpay **test** keys and confirm: it becomes **Paid** only after payment; a cancelled or failed payment leaves it Pending/Failed; Pay Now works. Only then switch to the live keys. **No real payment should be made without the owner's explicit approval.**
+3. Place a test order with Razorpay **test** keys and confirm: it becomes **Paid** only after payment; a cancelled or failed payment leaves it Pending/Failed; Pay Now works. Only then switch to the live keys. **No real payment should be made without the owner's explicit approval.** The full go-live checklist, including `tools/razorpay-check.php`, is in *2026-11-24 update* at the top.
 4. Until the keys are present, the checkout shows Online Payment as unavailable and offers Cash on Delivery only; the payment endpoints refuse requests.
 
 ## Fresh install (new database)
@@ -178,7 +305,7 @@ Name → subtitle → description heading → description. Benefits / Features /
 | Symptom | Cause / fix |
 | --- | --- |
 | `Too many requests. Please try again later.` (HTTP 429) | Login throttle: 10 attempts per 15 minutes per IP. **Every** attempt counts, including successful ones and attempts made before the account existed. Wait 15 minutes, or clear it: `DELETE FROM rate_hits WHERE action = 'login';` |
-| `Incorrect username or password.` (HTTP 401) | Wrong credentials, or no row in `admin_users` (check with `SELECT username, is_active FROM admin_users;`), or `is_active = 0`. Passwords are case-sensitive – paste rather than type, no trailing space. Stop after a few tries to avoid the 429 lockout. |
+| `Incorrect username or password.` (HTTP 401) | Wrong credentials, or no row in `admin_users`, or `is_active = 0`, or a damaged hash. Run the diagnostic SQL in *2026-11-24 update → Admin login* at the top of this guide. Passwords are case-sensitive – paste rather than type, no trailing space. Stop after a few tries to avoid the 429 lockout. |
 | The throttle trips on the very first careful attempt | The server may pass every visitor to PHP with the same IP (proxy/CDN), so all visitors share one bucket. Check: `SELECT ip_hash, COUNT(*) FROM rate_hits GROUP BY ip_hash;` – one hash with many hits from several people confirms it. Report it to the developer: the code must then read the real client IP from the host's trusted header. |
 | Login succeeds but the panel keeps signing out | Site must be on HTTPS (cookie is `Secure`/`SameSite=Strict`, path `/api/`); sessions also expire after 2 hours idle. |
 | `/api/admin-auth.php` returns 403/404 | `.htaccess` not honoured or `api/` not uploaded correctly. |

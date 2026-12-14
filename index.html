@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="7LzWvO0E0eK5lGMNpYFO4Dz0_EGfaeBPgIy8vOFC4ac" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=20261124-logo2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=20261124-logo2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=20261124-logo2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261124-logo2" />
     <title>Animal Nutrition &amp; Health Solutions | NewGen Bioscience</title>
     <meta name="description" content="NewGen Bioscience, Puducherry: science-driven enzymes, probiotics and feed additives for poultry, ruminant and aquaculture nutrition and health." />
     <!-- SEO title + meta description per page (client sheet, Nov 2026). index.php writes the matching pair into
@@ -1033,6 +1033,28 @@
             line-height: 1.6;
         }
 
+        /* Bullet alignment: the '•' glyph above, drawn at 1.5x the text size, got a taller line box and sat
+           3-9px below the first line of its text. Draw the dot instead, sized from the item's own font size
+           and centred on its first line (line-height 1.6 -> centre at 0.8em). The extra .competitive-edge-section
+           also overrides the per-breakpoint ::before font sizes further down. */
+        .competitive-edge-section .competitive-edge-list li::before {
+            content: '';
+            font-size: inherit;
+            width: 0.5em;
+            height: 0.5em;
+            top: 0.55em;
+            left: 0.15em;
+            border-radius: 50%;
+            background: #FA731E;
+        }
+
+        /* Text column + image column + gap added up to 10-30px more than the row (6px sideways page scroll at
+           1024px). Let the text column give up those pixels; overrides the flex shorthands at every breakpoint. */
+        .competitive-edge-section .competitive-edge-text {
+            flex-shrink: 1;
+            min-width: 0;
+        }
+
         .competitive-edge-btn {
             display: inline-flex;
             align-items: center;
@@ -1452,7 +1474,7 @@
         .about-section {
             width: 100%;
             padding-top: 80px;
-            padding-bottom: 80px;
+            padding-bottom: 40px;   /* with .values-section top: 80px between "From Vision to Vitality" and "Our Values" */
             background: #ffffff;
         }
 
@@ -1528,7 +1550,7 @@
                ============================================================ */
         .values-section {
             background: #ffffff;
-            padding: 120px 1.5rem 80px 1.5rem;
+            padding: 40px 1.5rem 80px 1.5rem;
             width: 100%;
         }
 
@@ -3361,53 +3383,32 @@
         }
 
         /* ============================================================
-               LIVE CHAT BADGE
+               WHATSAPP CHAT BUTTON (wa.me click-to-chat)
                ============================================================ */
-        .live-chat-badge {
+        .whatsapp-float {
             position: fixed;
-            bottom: 36px;
-            right: 36px;
+            bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+            right: calc(28px + env(safe-area-inset-right, 0px));
             z-index: 50;
-            background: #ffffff;
-            color: #FA731E;
-            font-family: 'Poppins', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 12px 24px;
-            border-radius: 50px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: none;
-            background: #ffffff;
-        }
-
-        .live-chat-badge:hover {
-            transform: scale(1.05);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
-        }
-
-        .live-chat-badge .chat-icon {
-            width: 20px;
-            height: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            color: #ffffff;
+            font-size: 34px;
+            line-height: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: #FA731E;
-            border-radius: 50%;
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .live-chat-badge .chat-icon svg {
-            width: 12px;
-            height: 12px;
-            fill: currentColor;
+        .whatsapp-float:hover {
+            color: #ffffff;
+            transform: scale(1.06);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
         }
 
         /* ============================================================
@@ -4405,11 +4406,12 @@
                 height: 48px;
                 padding: 0 1.5rem;
             }
-            .live-chat-badge {
-                bottom: 20px;
-                right: 20px;
-                padding: 8px 18px;
-                font-size: 12px;
+            .whatsapp-float {
+                bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+                right: calc(20px + env(safe-area-inset-right, 0px));
+                width: 56px;
+                height: 56px;
+                font-size: 31px;
             }
             .about-hero {
                 min-height: 400px;
@@ -4422,7 +4424,7 @@
                 font-size: 20px;
             }
             .values-section {
-                padding: 80px 1.5rem 60px 1.5rem;
+                padding: 40px 1.5rem 60px 1.5rem;
             }
             .donut-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -4911,27 +4913,19 @@
                 margin-right: calc(-50vw + 50%);
             }
             .footer-copyright-inner {
-                height: 44px;
-                padding: 0 1.5rem;
+                height: auto;
+                min-height: 44px;
+                padding: 8px 80px;   /* keeps the text clear of the WhatsApp button (52px + 16px) at the bottom of the page */
             }
             .footer-copyright-inner p {
                 font-size: 13px;
             }
-            .live-chat-badge {
-                bottom: 16px;
-                right: 16px;
-                padding: 6px 14px;
-                font-size: 11px;
-                gap: 6px;
-            }
-            .live-chat-badge .chat-icon {
-                width: 16px;
-                height: 16px;
-                font-size: 9px;
-            }
-            .live-chat-badge .chat-icon svg {
-                width: 10px;
-                height: 10px;
+            .whatsapp-float {
+                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+                right: calc(16px + env(safe-area-inset-right, 0px));
+                width: 52px;
+                height: 52px;
+                font-size: 29px;
             }
             .about-hero {
                 min-height: 320px;
@@ -4947,7 +4941,7 @@
             }
             .about-section {
                 padding-top: 50px;
-                padding-bottom: 50px;
+                padding-bottom: 24px;
             }
             .about-container {
                 padding-left: 1rem;
@@ -4970,7 +4964,7 @@
                 max-height: 300px;
             }
             .values-section {
-                padding: 60px 1rem 40px 1rem;
+                padding: 24px 1rem 40px 1rem;
             }
             .donut-grid {
                 grid-template-columns: 1fr;
@@ -5420,8 +5414,9 @@
                 margin-right: calc(-50vw + 50%);
             }
             .footer-copyright-inner {
-                height: 36px;
-                padding: 0 1.5rem;
+                height: auto;
+                min-height: 36px;
+                padding: 8px 76px;   /* clear of the WhatsApp button */
             }
             .footer-copyright-inner p {
                 font-size: 11px;
@@ -5445,7 +5440,7 @@
                 max-height: 220px;
             }
             .values-section {
-                padding: 40px 0.5rem 25px 0.5rem;
+                padding: 24px 0.5rem 25px 0.5rem;
             }
             .donut-grid {
                 max-width: 260px;
@@ -5752,7 +5747,7 @@
         .footer-social a:focus-visible,
         .footer-nav li a:focus-visible,
         .footer-contact a:focus-visible,
-        .live-chat-badge:focus-visible,
+        .whatsapp-float:focus-visible,
         .about-cta-banner-btn:focus-visible,
         .category-close-btn:focus-visible,
         .ruminant-product-card .product-btn:focus-visible,
@@ -5783,7 +5778,7 @@
             .journey-item:hover,
             .specialization-card:hover,
             .about-story-image:hover img,
-            .live-chat-badge:hover,
+            .whatsapp-float:hover,
             .cta-btn:hover,
             .footer-social a:hover,
             .competitive-edge-btn:hover,
@@ -6653,7 +6648,7 @@
                     <div class="slide-bg" style="--bg-desktop: url('/assets/banner-2.webp'); --bg-mobile: url('/assets/banner-2-mobile.webp');"></div>
                 </div>
                 <div class="slide" data-index="2" role="group" aria-label="Slide 3 of 3">
-                    <div class="slide-bg" style="--bg-desktop: url('/assets/banner-3.webp'); --bg-mobile: url('/assets/banner-3-mobile.webp');"></div>
+                    <div class="slide-bg" style="--bg-desktop: url('/assets/banner-3-2026-12.webp'); --bg-mobile: url('/assets/banner-3-2026-12-mobile.webp');"></div>
                 </div>
                 <div class="slider-controls">
                     <button class="slider-btn" id="prevSlide" aria-label="Previous slide">
@@ -6911,8 +6906,8 @@
                 <div class="about-container">
 
                     <img
-                    src="/assets/About-Us-Banner.webp"
-                    alt="From Vision to Vitality"
+                    src="/assets/About-Us-Banner.webp?v=20261124-logo2"
+                    alt="NewGen Bioscience logo"
                     class="about-image-main"
                     loading="lazy"
                     />
@@ -7024,11 +7019,12 @@
 
                 <div class="journey-image-wrap">
                     <picture>
-                        <source media="(max-width: 640px)" srcset="/assets/our-journey-new-mobile.webp" />
+                        <source media="(max-width: 640px)" srcset="/assets/our-journey-2026-mobile.webp" width="1672" height="800" />
                         <img
-                        src="/assets/our-journey-new.webp"
-                        alt="NewGen Bioscience Our Journey timeline: 2010 The Beginning, 2015 From Vision to Manufacturing, 2016 Driving Innovation, 2017 Growing Together, 2018 A New Horizon"
+                        src="/assets/our-journey-2026.webp"
+                        alt="NewGen Bioscience Our Journey timeline: 2010 The Beginning, 2015 From Vision to Manufacturing, 2020 Driving Innovation, 2025 Growing Together, 2026 A New Horizon"
                         class="journey-image"
+                        width="3840" height="1838"
                         loading="lazy"
                         />
                     </picture>
@@ -7054,13 +7050,13 @@
                         <div class="specialization-card" data-delay="150">
                             <div class="specialization-image-wrapper">
                                 <img
-                                src="/assets/Tablets.webp"
-                                alt="Tablets & Bolus Manufacturing"
+                                src="/assets/bolus-manufacturing-2026-12.webp"
+                                alt="Bolus Manufacturing"
                                 class="specialization-image"
                                 loading="lazy"
                                 />
                             </div>
-                            <div class="specialization-title">Tablets &amp; Bolus Manufacturing</div>
+                            <div class="specialization-title">Bolus Manufacturing</div>
                         </div>
                         <div class="specialization-card" data-delay="300">
                             <div class="specialization-image-wrapper">
@@ -7642,6 +7638,16 @@
                                 </div>
 
                                 <div class="info-item">
+                                    <div class="info-icon"><i class="bi bi-telephone"></i></div>
+                                    <div class="info-content">
+                                        <div class="info-label">Sales</div>
+                                        <div class="info-value">
+                                            <a href="tel:+919384814974">+91 93848 14974</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="info-item">
                                     <div class="info-icon"><i class="bi bi-envelope"></i></div>
                                     <div class="info-content">
                                         <div class="info-label">Sales &amp; Technical Queries</div>
@@ -8027,15 +8033,15 @@ FOOTER
 
             <div class="footer-contact">
                 <div>Office: <a href="tel:+914132967603">0413-2967603</a></div>
-                <div>Sales: <a href="tel:+916382094004">6382094004</a></div>
+                <div>Sales: <a href="tel:+919384814974">+91 93848 14974</a></div>
                 <div><a href="mailto:marketing@newgenbioscience.com">marketing@newgenbioscience.com</a></div>
                 <div><a href="mailto:customercare@newgenbioscience.com">customercare@newgenbioscience.com</a></div>
             </div>
 
             <div class="footer-social">
-                <a href="#" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61579722761195" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/newgen_bioscience10" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/newgen-bioscience-pvt-ltd/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             </div>
         </div>
 
@@ -8069,16 +8075,10 @@ FOOTER
 </footer>
 
 <!-- ============================================================
-LIVE CHAT BADGE
+WHATSAPP CHAT (wa.me: opens the app on phones, WhatsApp Web/Desktop on computers; the visitor types the message)
 ============================================================ -->
-<button class="live-chat-badge" aria-label="Live Chat">
-    <span class="chat-icon">
-        <svg viewBox="0 0 24 24">
-            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.87.55 3.57 1.5 5.03L2 22l5.5-1.5C8.43 21.45 10.13 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" />
-        </svg>
-    </span>
-    Live Chat
-</button>
+<a class="whatsapp-float" href="https://wa.me/919944792794" target="_blank" rel="noopener noreferrer"
+   aria-label="Chat with NewGen Bioscience on WhatsApp" title="Chat with us on WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
 
 <!-- ============================================================
 SCRIPTS
@@ -10315,13 +10315,6 @@ SCRIPTS
             ticking = true;
         }
     }, { passive: true });
-
-    // -------------------------------------------------------------
-    // 16. Live Chat
-    // -------------------------------------------------------------
-    document.querySelector('.live-chat-badge')?.addEventListener('click', function() {
-        alert('Live Chat feature — connect with our team!');
-    });
 
     // -------------------------------------------------------------
     // 17. Browser navigation
